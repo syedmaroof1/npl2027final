@@ -1,0 +1,6 @@
+.netlify/
+node_modules/
+.env
+.wrangler/
+.dev.vars
+worker-configuration.d.ts

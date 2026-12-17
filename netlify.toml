@@ -1,0 +1,22 @@
+[build]
+  publish   = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["netlify/functions/**"]
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Route all /api/* requests to the Netlify Function
+[[redirects]]
+  from   = "/api/*"
+  to     = "/.netlify/functions/api/:splat"
+  status = 200
+
+# SPA fallback — serve index.html for all other paths
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NPL 2027 — Player Registration Dashboard &amp; Admin Panel | Kinwat Taluka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="nav-home-brand">
+        <div class="brand-badge">NPL</div>
+        <div>
+          <div class="brand-title">NPL 2027</div>
+          <div class="brand-sub">नगराध्यक्ष प्रीमियर लीग • Kinwat Taluka</div>
+        </div>
+      </div>
+      <nav class="nav-actions">
+        <button type="button" id="nav-dashboard-btn" class="btn btn-gold btn-sm">🏏 Registration Dashboard</button>
+        <button type="button" id="nav-admin-btn" class="btn btn-outline btn-sm">🔐 Admin Panel</button>
+        <button type="button" id="admin-logout-btn" class="btn btn-danger btn-sm hidden">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC REGISTRATION DASHBOARD ==================== -->
+  <main id="dashboard-view" class="container">
+    <section class="hero-grid">
+      <div class="poster-card">
+        <span class="poster-tag">OFFICIAL TOURNAMENT POSTER</span>
+        <img
+          src="./assets/npl-poster.jpg"
+          alt="NPL 2027 नगराध्यक्ष प्रीमियर लीग - 17 to 26 January 2027 - करन भाऊ मित्र मंडळ"
+          class="poster-img"
+        />
+      </div>
+
+      <div class="hero-info">
+        <div>
+          <div class="pill-marathi">🏏 आयोजक : करन भाऊ मित्र मंडळ</div>
+          <h1 class="hero-title" style="margin-top: 12px;">
+            NPL 2027 <span>Player Registration</span> Dashboard
+          </h1>
+          <p class="hero-desc" style="margin-top: 8px;">
+            Official registration portal for <strong>नगराध्यक्ष प्रीमियर लीग (NPL 2027)</strong>.
+            Verify Kinwat Taluka eligibility with your genuine <strong>Aadhaar Card</strong>, complete your
+            player profile, and send confirmation to WhatsApp <strong>+91 9356902498</strong>.
+          </p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Tournament Dates</div>
+            <div class="kpi-value" style="font-size: 17px;">17 – 26 Jan 2027</div>
+            <div class="kpi-sub">Reg. Closes: 28 Dec 2026</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Registration Fee</div>
+            <div class="kpi-value" style="color: var(--gold-bright);">₹300</div>
+            <div class="kpi-sub">Pay via PhonePe / UPI</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Registered Players</div>
+            <div class="kpi-value" id="stat-total-players">0</div>
+            <div class="kpi-sub">Saved Permanently</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">WhatsApp Helpdesk</div>
+            <div class="kpi-value" style="font-size: 17px;">9356902498</div>
+            <div class="kpi-sub">Instant Confirmation</div>
+          </div>
+        </div>
+
+        <div class="eligibility-banner">
+          <strong>⚠️ Mandatory Eligibility &amp; Aadhaar Rule:</strong> Only players affiliated to
+          <strong>Kinwat Taluka</strong> are eligible. Players must upload a <strong>genuine Aadhaar Card
+          (Front &amp; Back)</strong> and valid 12-digit Aadhaar number — fake or duplicate Aadhaar cards are
+          automatically rejected.
+        </div>
+      </div>
+    </section>
+
+    <section id="register-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Player Registration Form</h2>
+          <p style="font-size: 13.5px; color: var(--text-muted);">
+            All records, player photos, and Aadhaar card documents are permanently stored in the Admin Panel.
+          </p>
+        </div>
+      </div>
+
+      <div id="reg-deadline-banner" class="deadline-banner">
+        <div id="reg-deadline-text">
+          ⏰ <strong>Registration Closing Date:</strong> Player registration closes on <strong>28 December 2026 (11:59 PM IST)</strong>.
+        </div>
+        <div id="reg-countdown-badge" class="deadline-countdown">Loading...</div>
+      </div>
+
+      <div id="reg-full-banner" class="hidden" style="background: rgba(224,40,40,0.15); border: 1px solid rgba(224,40,40,0.5); border-radius: 12px; padding: 14px 18px; margin-bottom: 18px; text-align: center;">
+        <strong style="color:#fca5a5; font-size:15px;">🚫 Registration Full — 300 Players Registered</strong>
+        <p style="font-size:13px; color:#fca5a5; margin-top:6px;">NPL 2027 has reached the maximum limit of 300 players. Registration is now closed.</p>
+      </div>
+
+      <form id="registration-form" class="workspace-grid workspace-single" novalidate>
+        <!-- Kinwat Eligibility, Aadhaar Verification & Player Details -->
+        <div class="card">
+          <div class="card-title">
+            <span class="step-badge">PLAYER FORM</span>
+            Kinwat Eligibility, Aadhaar Document &amp; Player Info
+          </div>
+          <p class="card-subtitle">Fields marked * are mandatory. Fake Aadhaar numbers or blank images are blocked.</p>
+
+          <div id="form-alert" class="alert hidden"></div>
+
+          <div class="form-grid">
+            <!-- Taluka Eligibility Check -->
+            <div class="form-group full">
+              <label>Taluka Affiliation Check <span class="req">*</span></label>
+              <div class="taluka-options">
+                <label class="taluka-choice active-eligible" id="choice-kinwat">
+                  <input type="radio" name="talukaOption" value="Kinwat" checked />
+                  <div>
+                    <strong style="color: #86efac;">Kinwat Taluka</strong>
+                    <div style="font-size: 12px; color: var(--text-muted);">
+                      I am affiliated to Kinwat Taluka (Eligible)
+                    </div>
+                  </div>
+                </label>
+                <label class="taluka-choice" id="choice-other">
+                  <input type="radio" name="talukaOption" value="Other" />
+                  <div>
+                    <strong style="color: #fca5a5;">Other Taluka</strong>
+                    <div style="font-size: 12px; color: var(--text-muted);">
+                      Outside Kinwat Taluka
+                    </div>
+                  </div>
+                </label>
+              </div>
+
+              <div id="not-eligible-banner" class="not-eligible-box hidden">
+                <h4>❌ NOT ELIGIBLE PLAYER — REGISTRATION BLOCKED</h4>
+                <p style="font-size: 13px;">
+                  Only players affiliated to <strong>Kinwat Taluka</strong> are eligible for NPL 2027.
+                  Players from other talukas cannot register in this tournament.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fullName">Player Full Name (as on Aadhaar) <span class="req">*</span></label>
+              <input type="text" id="fullName" placeholder="e.g. Rahul Jadhav" required />
+            </div>
+
+            <div class="form-group">
+              <label for="mobile">WhatsApp / Mobile Number <span class="req">*</span></label>
+              <input type="tel" id="mobile" maxlength="10" placeholder="10-digit mobile number" required />
+            </div>
+
+            <div class="form-group">
+              <label for="age">Age (Years) <span class="req">*</span></label>
+              <input type="number" id="age" min="12" max="60" placeholder="e.g. 22" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pincode">Kinwat Taluka Pincode <span class="req">*</span></label>
+              <input type="tel" id="pincode" maxlength="6" placeholder="e.g. 431804" list="kinwat-pincodes" required />
+              <datalist id="kinwat-pincodes">
+                <option value="431804">Kinwat</option>
+                <option value="431803">Islapur</option>
+                <option value="431805">Bodhadi</option>
+                <option value="431806">Mandvi</option>
+                <option value="431811">Sarkhani</option>
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label for="villageOrWard">Village / Ward / Nagar (in Kinwat) <span class="req">*</span></label>
+              <input
+                type="text"
+                id="villageOrWard"
+                list="kinwat-places"
+                placeholder="e.g. Kinwat City, Bodhadi, Islapur"
+                required
+              />
+              <datalist id="kinwat-places">
+                <option value="Kinwat City"></option>
+                <option value="Gokunda"></option>
+                <option value="Bodhadi"></option>
+                <option value="Islapur"></option>
+                <option value="Mandvi"></option>
+                <option value="Shivani"></option>
+                <option value="Sarkhani"></option>
+                <option value="Sindkhed"></option>
+                <option value="Kothari"></option>
+                <option value="Pimpalgaon"></option>
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label for="affiliatedClub">Kinwat Club / Team / Ward <span class="req">*</span></label>
+              <input
+                type="text"
+                id="affiliatedClub"
+                placeholder="e.g. Kinwat Warriors CC / Ward No. 4"
+                required
+              />
+            </div>
+
+            <div class="form-group full">
+              <label for="playerPhotoInput">Player Photo (Passport / Clear Face Photo) <span class="req">*</span></label>
+              <label for="playerPhotoInput" class="upload-box">
+                <div style="font-size: 13px; font-weight: 700; color: var(--gold-bright);">🤳 Upload Player Photo</div>
+                <div style="font-size: 11px; color: var(--text-soft);">Clear recent face photo of the player (JPG, PNG or WEBP)</div>
+                <input type="file" id="playerPhotoInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                <img id="playerPhotoPreview" class="upload-preview hidden" alt="Player Photo Preview" />
+                <div id="playerPhotoName" style="font-size: 11px; color: #86efac; margin-top: 4px;"></div>
+              </label>
+            </div>
+
+            <!-- Aadhaar Card Verification Panel -->
+            <div class="aadhaar-panel">
+              <div style="font-weight: 700; color: #bae6fd; margin-bottom: 10px;">
+                🪪 Aadhaar Card Eligibility Document (Anti-Fake Verification)
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="aadhaarNumber">12-Digit Aadhaar Number <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="aadhaarNumber"
+                    maxlength="14"
+                    inputmode="numeric"
+                    placeholder="XXXX XXXX XXXX"
+                    required
+                  />
+                  <div id="aadhaar-live-status" class="hidden"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="aadhaarFrontInput">Aadhaar Card FRONT Photo <span class="req">*</span></label>
+                  <label for="aadhaarFrontInput" class="upload-box">
+                    <div style="font-size: 13px; font-weight: 700; color: #bae6fd;">📄 Upload Aadhaar Front</div>
+                    <div style="font-size: 11px; color: var(--text-soft);">Clear photo showing Name &amp; Aadhaar No.</div>
+                    <input type="file" id="aadhaarFrontInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                    <img id="aadhaarFrontPreview" class="upload-preview hidden" alt="Aadhaar Front Preview" />
+                    <div id="aadhaarFrontName" style="font-size: 11px; color: #86efac; margin-top: 4px;"></div>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label for="aadhaarBackInput">Aadhaar Card BACK (Kinwat Address) <span class="req">*</span></label>
+                  <label for="aadhaarBackInput" class="upload-box">
+                    <div style="font-size: 13px; font-weight: 700; color: #bae6fd;">📍 Upload Aadhaar Back</div>
+                    <div style="font-size: 11px; color: var(--text-soft);">Clear photo showing Kinwat Taluka address</div>
+                    <input type="file" id="aadhaarBackInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                    <img id="aadhaarBackPreview" class="upload-preview hidden" alt="Aadhaar Back Preview" />
+                    <div id="aadhaarBackName" style="font-size: 11px; color: #86efac; margin-top: 4px;"></div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="playingRole">Playing Role <span class="req">*</span></label>
+              <select id="playingRole" required>
+                <option value="">Select Role</option>
+                <option value="Batsman">Batsman</option>
+                <option value="Bowler">Bowler</option>
+                <option value="All-Rounder">All-Rounder</option>
+                <option value="Wicket-Keeper">Wicket-Keeper</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tshirtSize">Jersey / T-Shirt Size <span class="req">*</span></label>
+              <select id="tshirtSize" required>
+                <option value="">Select Size</option>
+                <option value="S">S (Small)</option>
+                <option value="M">M (Medium)</option>
+                <option value="L">L (Large)</option>
+                <option value="XL">XL (Extra Large)</option>
+                <option value="XXL">XXL (Double XL)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="battingStyle">Batting Style</label>
+              <select id="battingStyle">
+                <option value="Right-Hand">Right-Hand Bat</option>
+                <option value="Left-Hand">Left-Hand Bat</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="bowlingStyle">Bowling Style</label>
+              <select id="bowlingStyle">
+                <option value="Right-Arm Medium/Fast">Right-Arm Medium / Fast</option>
+                <option value="Right-Arm Spin">Right-Arm Spin</option>
+                <option value="Left-Arm Medium/Fast">Left-Arm Medium / Fast</option>
+                <option value="Left-Arm Spin">Left-Arm Spin</option>
+                <option value="None">Part-Time / None</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label class="checkbox-line">
+                <input type="checkbox" id="kinwatConfirm" checked />
+                <span>
+                  I declare that I am affiliated to <strong>Kinwat Taluka</strong> and the uploaded
+                  <strong>Aadhaar Card</strong> is genuine and belongs to me. Fake documents will result in permanent disqualification.
+                </span>
+              </label>
+            </div>
+
+            <div class="form-group full" style="margin-top: 6px;">
+              <!-- ₹300 Registration Fee Payment Section -->
+              <div style="background: rgba(13,36,92,0.9); border: 1.5px solid rgba(255,212,71,0.5); border-radius: 14px; padding: 18px; margin-bottom: 16px; text-align: center;">
+                <div style="font-size: 15px; font-weight: 800; color: var(--gold-bright); margin-bottom: 4px;">
+                  💰 Registration Fee: <span style="color: #86efac;">₹300</span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                  Pay ₹300 via PhonePe / UPI to complete your registration
+                </div>
+                <!-- PhonePe QR Code — generated in-browser -->
+                <div style="display: inline-block; background: #fff; border-radius: 12px; padding: 10px; margin-bottom: 12px;">
+                  <div id="phonepe-qr-canvas"></div>
+                </div>
+                <div style="font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 2px;">Samina Begam Majeed</div>
+                <div style="font-size: 12px; color: #86efac; margin-bottom: 2px;">📱 +91 8975430383</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">Canara Bank • 5345</div>
+                <a href="https://phon.pe/8975430383" target="_blank" rel="noopener"
+                  style="display: inline-block; background: #5f259f; color: #fff; font-weight: 700; font-size: 13px; padding: 10px 24px; border-radius: 8px; text-decoration: none; margin-bottom: 8px;">
+                  💜 Pay ₹300 on PhonePe
+                </a>
+                <div style="font-size: 11px; color: var(--text-soft); margin-top: 6px;">
+                  ⚠️ Pay first, then fill and submit this form. Screenshot of payment may be asked during verification.
+                </div>
+              </div>
+
+              <button type="submit" id="submit-btn" class="btn btn-gold" style="width: 100%; padding: 13px 18px; font-size: 15px;">
+                ✅ Register Player &amp; Save
+              </button>
+              <p style="font-size: 12px; color: var(--text-soft); text-align: center; margin-top: 8px;">
+                After saving, you will be automatically taken to WhatsApp (<strong>9356902498</strong>) with all fetched details ready.
+              </p>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ==================== ADMIN PANEL VIEW ==================== -->
+  <section id="admin-view" class="container hidden">
+    <!-- Login Gate -->
+    <div id="admin-login-box" class="login-wrap">
+      <div class="card">
+        <div style="text-align: center; margin-bottom: 18px;">
+          <div class="brand-badge" style="margin: 0 auto 10px; width: 54px; height: 54px; font-size: 18px;">NPL</div>
+          <h1 style="font-size: 22px; font-weight: 800; color: var(--gold-bright);">Admin Panel Login</h1>
+          <p style="font-size: 13px; color: var(--text-soft);">
+            Verify Kinwat Taluka players, inspect Aadhaar cards, and manage all registrations.
+          </p>
+        </div>
+
+        <div id="login-alert" class="alert alert-error hidden"></div>
+
+        <form id="login-form" class="form-grid" style="grid-template-columns: 1fr;">
+          <div class="form-group">
+            <label for="adminUsername">Admin Username</label>
+            <input type="text" id="adminUsername" autocomplete="username" placeholder="Enter admin username" required />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Enter admin password" required />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 6px;">
+            🔐 Sign In to Admin Panel
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Authenticated Admin Dashboard -->
+    <div id="admin-dashboard" class="hidden">
+      <div class="section-header">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <h1 class="section-title">Admin Panel — Registered Players</h1>
+            <span class="live-sync-pill" id="adm-live-pill" title="Updates automatically as soon as a player registers">
+              <span class="live-dot"></span> Live Auto-Sync
+            </span>
+          </div>
+          <p style="font-size: 13px; color: var(--text-muted);">
+            Shared Online Database (Supabase PostgreSQL) • Live Across All Devices • WhatsApp: <strong>9356902498</strong>
+          </p>
+        </div>
+        <div class="nav-actions">
+          <button type="button" id="adm-add-player-btn" class="btn btn-gold btn-sm">➕ Add Player</button>
+          <button type="button" id="adm-refresh-btn" class="btn btn-outline btn-sm">🔄 Refresh</button>
+          <button type="button" id="adm-export-csv-btn" class="btn btn-outline btn-sm">📊 Export CSV</button>
+          <button type="button" id="adm-export-pdf-btn" class="btn btn-outline btn-sm">📄 Download PDF</button>
+          <button type="button" id="adm-export-json-btn" class="btn btn-outline btn-sm">💾 Backup JSON</button>
+          <label for="adm-import-json-input" class="btn btn-outline btn-sm" style="cursor: pointer;">
+            📂 Restore JSON
+            <input type="file" id="adm-import-json-input" accept="application/json,.json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div id="admin-live-toast" class="admin-live-toast hidden" role="status" aria-live="polite"></div>
+
+      <div class="stats-row">
+        <div class="kpi-box">
+          <div class="kpi-label">Total Registered</div>
+          <div class="kpi-value" id="adm-total">0</div>
+          <div class="kpi-sub">All Registered Players</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Approved</div>
+          <div class="kpi-value" id="adm-approved" style="color: #86efac;">0</div>
+          <div class="kpi-sub">Verified Players</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Pending Review</div>
+          <div class="kpi-value" id="adm-pending">0</div>
+          <div class="kpi-sub">Awaiting Approval</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Rejected</div>
+          <div class="kpi-value" id="adm-rejected" style="color: #fca5a5;">0</div>
+          <div class="kpi-sub">Cancelled Entries</div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 18px;">
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <input type="text" id="search-input" autocomplete="off" placeholder="Search name, mobile, Reg ID, Aadhaar, village, club..." />
+            <select id="status-filter" autocomplete="off">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <select id="role-filter" autocomplete="off">
+              <option value="ALL">All Roles</option>
+              <option value="Batsman">Batsman</option>
+              <option value="Bowler">Bowler</option>
+              <option value="All-Rounder">All-Rounder</option>
+              <option value="Wicket-Keeper">Wicket-Keeper</option>
+            </select>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div class="view-toggle-group" role="group" aria-label="Admin display mode">
+              <button type="button" class="view-toggle-btn active" data-adm-view="both">Cards + Table</button>
+              <button type="button" class="view-toggle-btn" data-adm-view="cards">Quick Cards</button>
+              <button type="button" class="view-toggle-btn" data-adm-view="table">Table Only</button>
+            </div>
+            <div id="result-count" style="font-size: 13px; color: var(--text-muted);">0 players</div>
+          </div>
+        </div>
+
+        <!-- Fast Quick-View Grid: All Registered Players -->
+        <div id="admin-quick-section" class="quick-section">
+          <div class="quick-section-head">
+            <span>⚡ All Registered Players — Quick Directory &amp; Controls</span>
+          </div>
+          <div id="players-quick-grid" class="player-quick-grid"></div>
+        </div>
+
+        <div id="admin-table-wrap" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Player Photo</th>
+                <th>Player Name &amp; Reg ID</th>
+                <th>Mobile Number</th>
+                <th>Kinwat Affiliation</th>
+                <th>Aadhaar Verification &amp; Docs</th>
+                <th>Role &amp; Kit</th>
+                <th>WhatsApp (9356902498)</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="players-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Post-Registration Confirmation & WhatsApp Modal -->
+  <div id="success-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+        <span class="badge badge-approved">✅ Saved Permanently in Admin Panel</span>
+        <button type="button" id="close-modal-btn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+
+      <h3 id="modal-title" style="font-size: 22px; font-weight: 800; color: var(--gold-bright); margin-top: 10px;">
+        Registration Successful!
+      </h3>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px;">
+        Your Kinwat Taluka registration, player photo, and Aadhaar card are saved, and all
+        details were automatically fetched for <strong>WhatsApp +91 9356902498</strong>.
+      </p>
+
+      <div id="receipt-details" class="receipt-grid"></div>
+
+      <div class="modal-images-row">
+        <div id="modal-player-photo-wrap" class="modal-image-card hidden">
+          <div style="font-size: 12px; color: var(--text-soft); margin-bottom: 6px;">Player Photo</div>
+          <img
+            id="modal-player-photo-img"
+            alt="Uploaded Player Photo"
+            style="max-height: 170px; margin: 0 auto; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);"
+          />
+        </div>
+      </div>
+
+      <div id="clipboard-hint" class="alert alert-success hidden" style="font-size: 12.5px;"></div>
+
+      <div style="display: grid; gap: 10px;">
+        <a
+          id="send-whatsapp-btn"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-whatsapp"
+          style="width: 100%; padding: 13px;"
+        >
+          💬 Open WhatsApp With Details (9356902498)
+        </a>
+        <button type="button" id="share-native-btn" class="btn btn-gold hidden" style="width: 100%;">
+          📤 Share Registration Details &amp; Photo
+        </button>
+        <button type="button" id="open-admin-from-modal-btn" class="btn btn-gold btn-sm" style="width: 100%;">
+          🔐 View Registered Player in Admin Panel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Player Full Details Modal -->
+  <div id="player-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-card" style="max-width: 760px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <h3 id="detail-modal-title" style="font-size: 20px; font-weight: 800; color: var(--gold-bright);">
+            Player Full Details
+          </h3>
+          <span id="detail-modal-status" class="badge badge-pending">Pending</span>
+        </div>
+        <button type="button" id="close-detail-modal-btn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+
+      <div id="detail-modal-grid" class="receipt-grid"></div>
+
+      <div id="detail-modal-docs" class="detail-docs-grid"></div>
+
+      <div id="detail-modal-actions" class="detail-actions-bar"></div>
+    </div>
+  </div>
+
+  <!-- Admin Add / Edit Player Modal -->
+  <div id="admin-player-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adm-player-modal-title">
+    <div class="modal-card" style="max-width: 720px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px;">
+        <h3 id="adm-player-modal-title" style="font-size: 20px; font-weight: 800; color: var(--gold-bright);">
+          ➕ Add Player (Admin)
+        </h3>
+        <button type="button" id="close-adm-player-modal" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <p style="font-size: 12.5px; color: var(--text-soft); margin-bottom: 14px;">
+        Admin can add a new player or edit any registered player. Photos and Aadhaar card uploads are optional for Admin manual entry.
+      </p>
+
+      <div id="adm-player-alert" class="alert alert-error hidden"></div>
+
+      <form id="admin-player-form" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="admFullName">Player Full Name <span class="req">*</span></label>
+          <input type="text" id="admFullName" placeholder="e.g. Rahul Jadhav" required />
+        </div>
+        <div class="form-group">
+          <label for="admMobile">WhatsApp / Mobile Number <span class="req">*</span></label>
+          <input type="tel" id="admMobile" maxlength="10" placeholder="10-digit mobile number" required />
+        </div>
+        <div class="form-group">
+          <label for="admAge">Age (Years) <span class="req">*</span></label>
+          <input type="number" id="admAge" min="12" max="60" placeholder="e.g. 22" required />
+        </div>
+        <div class="form-group">
+          <label for="admTaluka">Taluka <span class="req">*</span></label>
+          <select id="admTaluka">
+            <option value="Kinwat">Kinwat</option>
+            <option value="Other">Other (Admin Override)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="admPincode">Pincode <span class="req">*</span></label>
+          <input type="tel" id="admPincode" maxlength="6" placeholder="e.g. 431804" list="kinwat-pincodes" required />
+        </div>
+        <div class="form-group">
+          <label for="admVillage">Village / Ward / Nagar <span class="req">*</span></label>
+          <input type="text" id="admVillage" list="kinwat-places" placeholder="e.g. Kinwat City" required />
+        </div>
+        <div class="form-group">
+          <label for="admClub">Club / Team / Ward <span class="req">*</span></label>
+          <input type="text" id="admClub" placeholder="e.g. Kinwat Warriors CC" required />
+        </div>
+        <div class="form-group">
+          <label for="admAadhaar">12-Digit Aadhaar Number (Optional for Admin)</label>
+          <input type="text" id="admAadhaar" maxlength="14" inputmode="numeric" placeholder="XXXX XXXX XXXX" />
+          <div id="adm-aadhaar-status" class="hidden"></div>
+        </div>
+        <div class="form-group">
+          <label for="admRole">Playing Role <span class="req">*</span></label>
+          <select id="admRole" required>
+            <option value="">Select Role</option>
+            <option value="Batsman">Batsman</option>
+            <option value="Bowler">Bowler</option>
+            <option value="All-Rounder">All-Rounder</option>
+            <option value="Wicket-Keeper">Wicket-Keeper</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="admTshirt">Jersey / T-Shirt Size <span class="req">*</span></label>
+          <select id="admTshirt" required>
+            <option value="">Select Size</option>
+            <option value="S">S (Small)</option>
+            <option value="M">M (Medium)</option>
+            <option value="L">L (Large)</option>
+            <option value="XL">XL (Extra Large)</option>
+            <option value="XXL">XXL (Double XL)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="admBatting">Batting Style</label>
+          <select id="admBatting">
+            <option value="Right-Hand">Right-Hand Bat</option>
+            <option value="Left-Hand">Left-Hand Bat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="admBowling">Bowling Style</label>
+          <select id="admBowling">
+            <option value="Right-Arm Medium/Fast">Right-Arm Medium / Fast</option>
+            <option value="Right-Arm Spin">Right-Arm Spin</option>
+            <option value="Left-Arm Medium/Fast">Left-Arm Medium / Fast</option>
+            <option value="Left-Arm Spin">Left-Arm Spin</option>
+            <option value="None">Part-Time / None</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="admStatus">Approval Status</label>
+          <select id="admStatus">
+            <option value="Approved">Approved</option>
+            <option value="Pending">Pending</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="admPhotoInput">Player Photo (Optional)</label>
+          <label for="admPhotoInput" class="upload-box" style="padding: 10px;">
+            <div style="font-size: 12px; font-weight: 700; color: var(--gold-bright);">🤳 Upload Player Photo</div>
+            <input type="file" id="admPhotoInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
+            <img id="admPhotoPreview" class="upload-preview hidden" alt="Player Photo Preview" />
+            <div id="admPhotoName" style="font-size: 11px; color: #86efac; margin-top: 4px;"></div>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="admFrontInput">Aadhaar Front (Optional)</label>
+          <label for="admFrontInput" class="upload-box" style="padding: 10px;">
+            <div style="font-size: 12px; font-weight: 700; color: #bae6fd;">📄 Upload Aadhaar Front</div>
+            <input type="file" id="admFrontInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
+            <img id="admFrontPreview" class="upload-preview hidden" alt="Aadhaar Front Preview" />
+            <div id="admFrontName" style="font-size: 11px; color: #86efac; margin-top: 4px;"></div>
+          </label>
+        </div>
+
+        <div class="form-group full">
+          <label for="admBackInput">Aadhaar Back (Optional)</label>
+          <label for="admBackInput" class="upload-box" style="padding: 10px;">
+            <div style="font-size: 12px; font-weight: 700; color: #bae6fd;">📍 Upload Aadhaar Back</div>
+            <input type="file" id="admBackInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
+            <img id="admBackPreview" class="upload-preview hidden" alt="Aadhaar Back Preview" />
+            <div id="admBackName" style="font-size: 11px; color: #86efac; margin-top: 4px;"></div>
+          </label>
+        </div>
+
+        <div class="form-group full" style="margin-top: 4px;">
+          <button type="submit" id="adm-player-submit-btn" class="btn btn-gold" style="width: 100%; padding: 12px;">
+            ✅ Save Player to Admin Panel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Document Lightbox Modal -->
+  <div id="image-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 680px; text-align: center;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <strong id="img-modal-title" style="color: var(--gold-bright);">Document Preview</strong>
+        <button type="button" id="close-img-modal" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <img id="img-modal-preview" alt="Document Full View" style="margin: 0 auto; max-height: 72vh; border-radius: 12px;" />
+      <div style="margin-top: 14px; display: flex; justify-content: center; gap: 10px;">
+        <a id="img-modal-download" href="#" download class="btn btn-gold btn-sm">⬇️ Download Image</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    NPL 2027 — नगराध्यक्ष प्रीमियर लीग • Organised by करन भाऊ मित्र मंडळ • Kinwat Taluka Only • Helpdesk WhatsApp: +91 9356902498
+  </footer>
+
+  <script src="./db.js"></script>
+  <script src="./aadhaar.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

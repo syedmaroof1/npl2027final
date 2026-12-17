@@ -1,0 +1,16 @@
+{
+  "name": "npl-2027-kinwat",
+  "version": "1.0.0",
+  "description": "NPL 2027 — नगराध्यक्ष प्रीमियर लीग Player Registration Portal (Kinwat Taluka)",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.38.1"
+  }
+}
