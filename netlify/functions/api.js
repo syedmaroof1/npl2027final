@@ -317,10 +317,10 @@ async function handleApi(event) {
   // ==================== ADMIN ====================
   if (!verifyToken(event)) return jsonResp({ error:'Admin authentication required.' },401);
 
-  // ---- List all players ----
+  // ---- List all players (thumbnails only — full images fetched per player on demand) ----
   if (method==='GET'&&path==='/api/registrations') {
-    const rows = await sb.query('registrations','?order=created_at.desc');
-    return jsonResp({ registrations:(rows||[]).map(r=>mapRow(r,true)) });
+    const rows = await sb.query('registrations','?order=created_at.desc&select=reg_id,full_name,mobile,age,taluka,eligible,pincode,village_or_ward,affiliated_club,player_photo_thumb_data_url,player_photo_hash,aadhaar_digits,aadhaar_formatted,aadhaar_masked,aadhaar_verhoeff_valid,aadhaar_front_thumb_data_url,aadhaar_front_hash,aadhaar_back_thumb_data_url,aadhaar_back_hash,payment_screenshot_thumb_data_url,payment_screenshot_hash,playing_role,tshirt_size,batting_style,bowling_style,whatsapp_contact,whatsapp_sent,whatsapp_sent_at,added_by_admin,status,created_at,updated_at');
+    return jsonResp({ registrations:(rows||[]).map(r=>mapRow(r,false)) });
   }
 
   // ---- Single player GET ----
