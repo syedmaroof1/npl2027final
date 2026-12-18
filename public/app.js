@@ -10,8 +10,8 @@ function isRegistrationClosed() {
 }
 
 // SHA-256 digests of admin credentials (no plain-text password stored in HTML/JS)
-const ADMIN_USER_SHA256 = 'f561a862531b59a0f902874a51d98af3e0c7c10b1ab95c3f3536367c69c4c362';
-const ADMIN_PASS_SHA256 = '54679c13cbd1268e68ca713683b51aa11be65a2e54018b8b076233cbfd64265a';
+const ADMIN_USER_SHA256 = 'a436b943fc6c61a9409f3b8f1cbaa1184a486e9b70298a921451109e01f51e88';
+const ADMIN_PASS_SHA256 = 'b4fbddca9c706128e10822d4bf440590f5a46420a10531aa80fdc743ccf8d615';
 
 // Known Kinwat Taluka pincodes (431801..431813 & Nanded border 431721/431722)
 const KINWAT_PINCODES = new Set([
