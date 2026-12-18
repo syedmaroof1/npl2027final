@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NPL 2027 — Admin Panel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#061335;color:#f8fafc;min-height:100vh}
+.topbar{background:#0b2259;border-bottom:2px solid rgba(255,212,71,0.4);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.badge{background:linear-gradient(135deg,#f5b700,#c98f00);color:#061335;font-weight:900;font-size:14px;padding:6px 10px;border-radius:8px}
+.brand-title{font-size:18px;font-weight:800;color:#ffd95a}
+.brand-sub{font-size:11px;color:#94a3b8}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s}
+.btn-gold{background:linear-gradient(135deg,#f5b700,#c98f00);color:#061335}
+.btn-outline{background:transparent;border:1.5px solid rgba(255,212,71,0.5);color:#ffd95a}
+.btn-outline:hover{background:rgba(255,212,71,0.1)}
+.btn-success{background:#16a34a;color:#fff}
+.btn-danger{background:#dc2626;color:#fff}
+.btn-whatsapp{background:#25d366;color:#fff}
+.btn-sm{padding:5px 12px;font-size:12px}
+.container{max-width:1300px;margin:0 auto;padding:20px 16px}
+#login-section{display:flex;justify-content:center;align-items:center;min-height:80vh}
+.login-card{background:rgba(13,36,92,0.95);border:1.5px solid rgba(255,212,71,0.3);border-radius:18px;padding:32px;width:100%;max-width:400px}
+.login-card h2{color:#ffd95a;font-size:22px;font-weight:800;margin-bottom:6px;text-align:center}
+.login-card p{color:#94a3b8;font-size:13px;text-align:center;margin-bottom:20px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;font-weight:600}
+.form-group input{width:100%;padding:10px 12px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,212,71,0.25);border-radius:8px;color:#f8fafc;font-size:14px}
+.form-group input:focus{outline:none;border-color:#f5b700}
+.alert{padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px}
+.alert-error{background:rgba(220,38,38,0.2);border:1px solid rgba(220,38,38,0.4);color:#fca5a5}
+.alert-success{background:rgba(22,163,74,0.2);border:1px solid rgba(22,163,74,0.4);color:#86efac}
+.hidden{display:none!important}
+#admin-section{display:none}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.stat-box{background:rgba(13,36,92,0.8);border:1.5px solid rgba(255,212,71,0.2);border-radius:12px;padding:14px;text-align:center}
+.stat-label{font-size:11px;color:#94a3b8;margin-bottom:4px}
+.stat-value{font-size:24px;font-weight:800;color:#ffd95a}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar input{padding:8px 12px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,212,71,0.25);border-radius:8px;color:#f8fafc;font-size:13px;flex:1;min-width:200px}
+.toolbar select{padding:8px 10px;background:#0b2259;border:1.5px solid rgba(255,212,71,0.25);border-radius:8px;color:#f8fafc;font-size:13px}
+.players-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.player-card{background:rgba(13,36,92,0.85);border:1.5px solid rgba(255,212,71,0.2);border-radius:14px;padding:16px;transition:border-color .2s}
+.player-card:hover{border-color:rgba(255,212,71,0.5)}
+.player-header{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.player-photo{width:64px;height:64px;border-radius:10px;object-fit:cover;border:2px solid rgba(255,212,71,0.4);cursor:pointer;flex-shrink:0}
+.no-photo{width:64px;height:64px;border-radius:10px;background:rgba(255,255,255,0.05);border:2px solid rgba(255,212,71,0.2);display:flex;align-items:center;justify-content:center;font-size:10px;color:#64748b;flex-shrink:0;text-align:center}
+.player-info{flex:1;min-width:0}
+.player-name{font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-regid{font-size:12px;color:#ffd95a;font-weight:700;margin-top:2px}
+.player-mobile{font-size:12px;color:#86efac;margin-top:2px}
+.player-role{font-size:11px;color:#bae6fd;margin-top:2px}
+.badge-status{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-top:4px}
+.badge-approved{background:rgba(22,163,74,0.25);color:#86efac;border:1px solid rgba(22,163,74,0.4)}
+.badge-pending{background:rgba(217,119,6,0.25);color:#fcd34d;border:1px solid rgba(217,119,6,0.4)}
+.badge-rejected{background:rgba(220,38,38,0.25);color:#fca5a5;border:1px solid rgba(220,38,38,0.4)}
+.docs-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.doc-thumb{width:60px;height:42px;border-radius:6px;object-fit:cover;border:1px solid rgba(255,255,255,0.15);cursor:pointer}
+.doc-thumb:hover{border-color:#ffd95a}
+.doc-label{font-size:9px;color:#64748b;text-align:center;margin-top:2px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.section-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.section-header h1{font-size:22px;font-weight:800;color:#ffd95a}
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:12px;object-fit:contain}
+.lightbox-close{position:fixed;top:16px;right:20px;background:rgba(255,255,255,0.1);border:none;color:#fff;font-size:24px;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lightbox-title{position:fixed;top:16px;left:20px;color:#ffd95a;font-size:13px;font-weight:700}
+.spinner{text-align:center;padding:40px;color:#94a3b8;font-size:14px}
+.empty{text-align:center;padding:40px;color:#64748b;border:1px dashed rgba(255,255,255,0.1);border-radius:12px}
+footer{text-align:center;padding:20px;font-size:12px;color:#475569;margin-top:30px}
+@media(max-width:600px){.players-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="badge">NPL</div>
+    <div>
+      <div class="brand-title">NPL 2027 — Admin Panel</div>
+      <div class="brand-sub">नगराध्यक्ष प्रीमियर लीग • Kinwat Taluka</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <span id="admin-name-pill" class="hidden" style="font-size:12px;color:#86efac;padding:4px 10px;background:rgba(22,163,74,0.15);border-radius:20px;border:1px solid rgba(22,163,74,0.3)">🔐 Admin</span>
+    <button id="btn-refresh" class="btn btn-outline btn-sm hidden" onclick="loadPlayers()">🔄 Refresh</button>
+    <button id="btn-export-csv" class="btn btn-outline btn-sm hidden" onclick="exportCSV()">📊 CSV</button>
+    <button id="btn-logout" class="btn btn-outline btn-sm hidden" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login-section">
+  <div class="login-card">
+    <div class="badge" style="margin:0 auto 14px;width:50px;height:50px;font-size:16px;display:flex;align-items:center;justify-content:center;border-radius:50%">NPL</div>
+    <h2>Admin Login</h2>
+    <p>NPL 2027 • Kinwat Taluka Player Management</p>
+    <div id="login-alert" class="alert alert-error hidden"></div>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="inp-user" placeholder="Enter admin username" autocomplete="username"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="inp-pass" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <button class="btn btn-gold" style="width:100%;padding:11px;font-size:14px;margin-top:4px" onclick="doLogin()">🔐 Sign In</button>
+    <p style="font-size:11px;color:#475569;text-align:center;margin-top:12px">Save this file to your phone for offline admin access</p>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="admin-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h1>Registered Players</h1>
+        <p style="font-size:13px;color:#94a3b8;margin-top:4px">All NPL 2027 registrations • Kinwat Taluka</p>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">Total</div>
+        <div class="stat-value" id="st-total">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Approved</div>
+        <div class="stat-value" id="st-approved" style="color:#86efac">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Pending</div>
+        <div class="stat-value" id="st-pending" style="color:#fcd34d">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Rejected</div>
+        <div class="stat-value" id="st-rejected" style="color:#fca5a5">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Slots Left</div>
+        <div class="stat-value" id="st-slots" style="color:#bae6fd">300</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="search-box" placeholder="Search name, mobile, Reg ID, village..." oninput="renderPlayers()"/>
+      <select id="filter-status" onchange="renderPlayers()">
+        <option value="ALL">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <select id="filter-role" onchange="renderPlayers()">
+        <option value="ALL">All Roles</option>
+        <option value="Batsman">Batsman</option>
+        <option value="Bowler">Bowler</option>
+        <option value="All-Rounder">All-Rounder</option>
+        <option value="Wicket-Keeper">Wicket-Keeper</option>
+      </select>
+      <span id="result-count" style="font-size:12px;color:#64748b"></span>
+    </div>
+
+    <div id="players-container"><div class="spinner">Loading players...</div></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+  <div class="lightbox-title" id="lb-title"></div>
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lb-img" src="" alt="Document"/>
+</div>
+
+<footer>NPL 2027 — नगराध्यक्ष प्रीमियर लीग • Kinwat Taluka • +91 9356902498</footer>
+
+<script>
+// ==================== CONFIG ====================
+const API_BASE = 'https://coruscating-biscuit-33ce3d.netlify.app';
+const TOKEN_KEY = 'npl2027_admin_token';
+
+let players = [];
+let token = sessionStorage.getItem(TOKEN_KEY) || '';
+
+// ==================== AUTH ====================
+async function doLogin() {
+  const user = document.getElementById('inp-user').value.trim();
+  const pass = document.getElementById('inp-pass').value;
+  const alert = document.getElementById('login-alert');
+  alert.classList.add('hidden');
+
+  if (!user || !pass) { showAlert('Enter username and password.'); return; }
+
+  try {
+    const r = await fetch(`${API_BASE}/api/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: user, password: pass })
+    });
+    const data = await r.json();
+    if (!r.ok) { showAlert(data.error || 'Invalid credentials.'); return; }
+    token = data.token;
+    sessionStorage.setItem(TOKEN_KEY, token);
+    document.getElementById('inp-pass').value = '';
+    showAdmin();
+  } catch(e) {
+    showAlert('Connection error. Check your internet and try again.');
+  }
+}
+
+function showAlert(msg) {
+  const el = document.getElementById('login-alert');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+function logout() {
+  token = '';
+  sessionStorage.removeItem(TOKEN_KEY);
+  players = [];
+  document.getElementById('login-section').style.display = 'flex';
+  document.getElementById('admin-section').style.display = 'none';
+  document.getElementById('admin-name-pill').classList.add('hidden');
+  document.getElementById('btn-refresh').classList.add('hidden');
+  document.getElementById('btn-export-csv').classList.add('hidden');
+  document.getElementById('btn-logout').classList.add('hidden');
+}
+
+function showAdmin() {
+  document.getElementById('login-section').style.display = 'none';
+  document.getElementById('admin-section').style.display = 'block';
+  document.getElementById('admin-name-pill').classList.remove('hidden');
+  document.getElementById('btn-refresh').classList.remove('hidden');
+  document.getElementById('btn-export-csv').classList.remove('hidden');
+  document.getElementById('btn-logout').classList.remove('hidden');
+  loadPlayers();
+}
+
+// ==================== LOAD PLAYERS ====================
+async function loadPlayers() {
+  document.getElementById('players-container').innerHTML = '<div class="spinner">⏳ Loading players...</div>';
+  try {
+    const r = await fetch(`${API_BASE}/api/registrations`, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if (r.status === 401) { logout(); return; }
+    const data = await r.json();
+    players = data.registrations || [];
+    updateStats();
+    renderPlayers();
+  } catch(e) {
+    document.getElementById('players-container').innerHTML = `<div class="empty">❌ Failed to load players. Check internet connection.<br><br><button class="btn btn-gold btn-sm" onclick="loadPlayers()">Retry</button></div>`;
+  }
+}
+
+function updateStats() {
+  const approved = players.filter(p => p.status === 'Approved').length;
+  const pending  = players.filter(p => p.status === 'Pending').length;
+  const rejected = players.filter(p => p.status === 'Rejected').length;
+  const active   = players.filter(p => p.status !== 'Rejected').length;
+  document.getElementById('st-total').textContent    = players.length;
+  document.getElementById('st-approved').textContent = approved;
+  document.getElementById('st-pending').textContent  = pending;
+  document.getElementById('st-rejected').textContent = rejected;
+  document.getElementById('st-slots').textContent    = Math.max(0, 300 - active);
+}
+
+// ==================== RENDER ====================
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = String(s ?? '');
+  return d.innerHTML;
+}
+
+function statusBadge(s) {
+  const cls = s === 'Approved' ? 'badge-approved' : s === 'Rejected' ? 'badge-rejected' : 'badge-pending';
+  return `<span class="badge-status ${cls}">${esc(s)}</span>`;
+}
+
+function fmtDate(iso) {
+  if (!iso) return '-';
+  return new Date(iso).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+function renderPlayers() {
+  const q      = document.getElementById('search-box').value.trim().toLowerCase();
+  const status = document.getElementById('filter-status').value;
+  const role   = document.getElementById('filter-role').value;
+
+  const filtered = players.filter(p => {
+    if (status !== 'ALL' && p.status !== status) return false;
+    if (role   !== 'ALL' && p.playingRole !== role) return false;
+    if (!q) return true;
+    return [p.regId,p.fullName,p.mobile,p.villageOrWard,p.affiliatedClub,p.pincode,p.aadhaarDigits].join(' ').toLowerCase().includes(q);
+  });
+
+  document.getElementById('result-count').textContent =
+    filtered.length === players.length ? `${players.length} players` : `${filtered.length} of ${players.length}`;
+
+  if (!filtered.length) {
+    document.getElementById('players-container').innerHTML = '<div class="empty">No players match the filter.</div>';
+    return;
+  }
+
+  document.getElementById('players-container').innerHTML = `<div class="players-grid">${filtered.map(playerCard).join('')}</div>`;
+}
+
+function playerCard(p) {
+  const photoSrc = p.playerPhotoThumbDataUrl || p.playerPhotoDataUrl || '';
+  const frontSrc = p.aadhaarFrontThumbDataUrl || p.aadhaarFrontDataUrl || '';
+  const backSrc  = p.aadhaarBackThumbDataUrl  || p.aadhaarBackDataUrl  || '';
+  const paymentSrc = p.paymentScreenshotThumbDataUrl || p.paymentScreenshotDataUrl || '';
+  const waMsg = encodeURIComponent(`NPL 2027 — ${p.fullName}\nReg ID: ${p.regId}\nMobile: ${p.mobile}\nRole: ${p.playingRole}\nStatus: ${p.status}\nVillage: ${p.villageOrWard}`);
+
+  return `
+  <div class="player-card" id="card-${esc(p.regId)}">
+    <div class="player-header">
+      ${photoSrc
+        ? `<img class="player-photo" src="${photoSrc}" alt="${esc(p.fullName)}" onclick="openDoc('${esc(p.regId)}','photo')" title="View full photo"/>`
+        : `<div class="no-photo">No Photo</div>`}
+      <div class="player-info">
+        <div class="player-name" title="${esc(p.fullName)}">${esc(p.fullName)}</div>
+        <div class="player-regid">${esc(p.regId)}</div>
+        <div class="player-mobile">📱 ${esc(p.mobile)}</div>
+        <div class="player-role">${esc(p.playingRole)} • ${esc(p.tshirtSize)} • ${esc(p.age)} yrs</div>
+        ${statusBadge(p.status)}
+      </div>
+    </div>
+
+    <div style="font-size:11px;color:#64748b;margin-bottom:8px">
+      📍 ${esc(p.villageOrWard)} (${esc(p.pincode)}) • ${esc(p.affiliatedClub)}<br>
+      🏏 ${esc(p.battingStyle)} / ${esc(p.bowlingStyle)}<br>
+      🪪 ${esc(p.aadhaarMasked||'Not provided')} ${p.aadhaarVerhoeffValid ? '✔' : ''}<br>
+      📅 ${fmtDate(p.createdAt)}
+    </div>
+
+    <div class="docs-row">
+      ${frontSrc ? `<div><img class="doc-thumb" src="${frontSrc}" onclick="openDoc('${esc(p.regId)}','front')" title="Aadhaar Front"/><div class="doc-label">Aadhaar Front</div></div>` : ''}
+      ${backSrc  ? `<div><img class="doc-thumb" src="${backSrc}"  onclick="openDoc('${esc(p.regId)}','back')"  title="Aadhaar Back"/><div class="doc-label">Aadhaar Back</div></div>`  : ''}
+      ${paymentSrc ? `<div><img class="doc-thumb" src="${paymentSrc}" onclick="openDoc('${esc(p.regId)}','payment')" title="Payment Screenshot" style="border-color:#86efac"/><div class="doc-label">₹300 Paid</div></div>` : '<div style="font-size:10px;color:#dc2626;padding:4px">❌ No payment</div>'}
+    </div>
+
+    <div class="actions">
+      ${p.status !== 'Approved' ? `<button class="btn btn-success btn-sm" onclick="updateStatus('${esc(p.regId)}','Approved')">✅ Approve</button>` : ''}
+      ${p.status !== 'Rejected' ? `<button class="btn btn-outline btn-sm" onclick="updateStatus('${esc(p.regId)}','Rejected')">❌ Reject</button>` : ''}
+      <a class="btn btn-whatsapp btn-sm" href="https://wa.me/919356902498?text=${waMsg}" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <button class="btn btn-danger btn-sm" onclick="deletePlayer('${esc(p.regId)}','${esc(p.fullName)}')">🗑️ Delete</button>
+    </div>
+  </div>`;
+}
+
+// ==================== ACTIONS ====================
+async function updateStatus(regId, status) {
+  try {
+    const r = await fetch(`${API_BASE}/api/registrations/${regId}`, {
+      method: 'PATCH',
+      headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status })
+    });
+    if (!r.ok) { alert('Failed to update status.'); return; }
+    const p = players.find(x => x.regId === regId);
+    if (p) p.status = status;
+    updateStats();
+    renderPlayers();
+  } catch(e) { alert('Connection error.'); }
+}
+
+async function deletePlayer(regId, name) {
+  if (!confirm(`Delete ${name} (${regId})? This cannot be undone.`)) return;
+  try {
+    const r = await fetch(`${API_BASE}/api/registrations/${regId}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if (!r.ok) { alert('Failed to delete.'); return; }
+    players = players.filter(p => p.regId !== regId);
+    updateStats();
+    renderPlayers();
+  } catch(e) { alert('Connection error.'); }
+}
+
+// ==================== LIGHTBOX ====================
+async function openDoc(regId, type) {
+  const p = players.find(x => x.regId === regId);
+  if (!p) return;
+
+  // Try to get full image if we only have thumb
+  let src = '';
+  if (type === 'photo')   src = p.playerPhotoDataUrl   || p.playerPhotoThumbDataUrl   || '';
+  if (type === 'front')   src = p.aadhaarFrontDataUrl   || p.aadhaarFrontThumbDataUrl  || '';
+  if (type === 'back')    src = p.aadhaarBackDataUrl    || p.aadhaarBackThumbDataUrl   || '';
+  if (type === 'payment') src = p.paymentScreenshotDataUrl || p.paymentScreenshotThumbDataUrl || '';
+
+  // Fetch full image if not cached
+  if (!src || src === p.playerPhotoThumbDataUrl || src === p.aadhaarFrontThumbDataUrl || src === p.aadhaarBackThumbDataUrl || src === p.paymentScreenshotThumbDataUrl) {
+    try {
+      const r = await fetch(`${API_BASE}/api/registrations/${regId}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await r.json();
+      const full = data.registration;
+      if (full) {
+        // Cache full images back
+        Object.assign(p, full);
+        if (type === 'photo')   src = full.playerPhotoDataUrl   || src;
+        if (type === 'front')   src = full.aadhaarFrontDataUrl   || src;
+        if (type === 'back')    src = full.aadhaarBackDataUrl    || src;
+        if (type === 'payment') src = full.paymentScreenshotDataUrl || src;
+      }
+    } catch(e) { /* use thumb */ }
+  }
+
+  if (!src) return;
+  const labels = { photo:'Player Photo', front:'Aadhaar Front', back:'Aadhaar Back', payment:'₹300 Payment Screenshot' };
+  document.getElementById('lb-title').textContent = `${p.fullName} — ${labels[type]}`;
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lightbox').classList.remove('hidden');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.add('hidden');
+  document.getElementById('lb-img').src = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ==================== CSV EXPORT ====================
+function exportCSV() {
+  const headers = ['Reg ID','Name','Mobile','Age','Taluka','Pincode','Village','Club','Role','T-Shirt','Batting','Bowling','Aadhaar','WhatsApp Sent','Status','Registered At'];
+  const rows = players.map(p => [
+    p.regId, p.fullName, p.mobile, p.age, p.taluka, p.pincode,
+    p.villageOrWard, p.affiliatedClub, p.playingRole, p.tshirtSize,
+    p.battingStyle, p.bowlingStyle, p.aadhaarMasked,
+    p.whatsappSent ? 'Yes' : 'No', p.status, p.createdAt
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(v => {
+    const s = String(v ?? '');
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
+  }).join(',')).join('\r\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `NPL-2027-Players-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+// ==================== AUTO LOGIN IF TOKEN EXISTS ====================
+if (token) showAdmin();
+</script>
+</body>
+</html>
