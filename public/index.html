@@ -339,8 +339,22 @@
                   💜 Pay ₹300 on PhonePe
                 </a>
                 <div style="font-size: 11px; color: var(--text-soft); margin-top: 6px;">
-                  ⚠️ Pay first, then fill and submit this form. Screenshot of payment may be asked during verification.
+                  ⚠️ Pay first, then upload the payment screenshot below before submitting.
                 </div>
+              </div>
+
+              <!-- Payment Screenshot Upload -->
+              <div style="background: rgba(13,36,92,0.7); border: 1.5px solid rgba(134,239,172,0.4); border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+                <label for="paymentScreenshotInput" style="font-size: 13px; font-weight: 700; color: #86efac; display: block; margin-bottom: 8px;">
+                  📸 Upload Payment Screenshot <span class="req">*</span>
+                </label>
+                <label for="paymentScreenshotInput" class="upload-box" style="cursor: pointer;">
+                  <div style="font-size: 12px; font-weight: 700; color: #86efac;">📷 Upload PhonePe / UPI Payment Screenshot</div>
+                  <div style="font-size: 11px; color: var(--text-soft);">Screenshot showing ₹300 paid to Samina Begam Majeed</div>
+                  <input type="file" id="paymentScreenshotInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                  <img id="paymentScreenshotPreview" class="upload-preview hidden" alt="Payment Screenshot Preview" />
+                  <div id="paymentScreenshotName" style="font-size: 11px; color: #86efac; margin-top: 4px;"></div>
+                </label>
               </div>
 
               <button type="submit" id="submit-btn" class="btn btn-gold" style="width: 100%; padding: 13px 18px; font-size: 15px;">

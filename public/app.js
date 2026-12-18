@@ -235,6 +235,7 @@ let uploadedPlayerPhoto = null;
 let uploadedPlayerPhotoRawFile = null;
 let uploadedAadhaarFront = null;
 let uploadedAadhaarBack = null;
+let uploadedPaymentScreenshot = null;
 let lastRegistration = null;
 let cachedRegistrations = [];
 let adminDisplayMode = 'both';
@@ -477,6 +478,23 @@ aadhaarBackInput.addEventListener('change', () => {
   );
 });
 
+const paymentScreenshotInput = document.getElementById('paymentScreenshotInput');
+const paymentScreenshotPreview = document.getElementById('paymentScreenshotPreview');
+const paymentScreenshotName = document.getElementById('paymentScreenshotName');
+
+paymentScreenshotInput.addEventListener('change', () => {
+  handleImageUpload(
+    paymentScreenshotInput,
+    paymentScreenshotPreview,
+    paymentScreenshotName,
+    'Payment Screenshot',
+    (processed) => {
+      uploadedPaymentScreenshot = processed;
+    },
+    { minLong: 100, minShort: 100 }
+  );
+});
+
 // ==================== REGISTRATION SUBMISSION ====================
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -526,6 +544,10 @@ form.addEventListener('submit', async (e) => {
   }
   if (!uploadedPlayerPhoto) {
     return showFormAlert('Please upload a clear Player Photo.');
+  }
+
+  if (!uploadedPaymentScreenshot) {
+    return showFormAlert('Please upload your ₹300 PhonePe / UPI payment screenshot.');
   }
 
   // Strict Aadhaar validation (Verhoeff + Front & Back images + Duplicate checks)
@@ -613,6 +635,9 @@ form.addEventListener('submit', async (e) => {
       aadhaarBackDataUrl: uploadedAadhaarBack.dataUrl,
       aadhaarBackThumbDataUrl: uploadedAadhaarBack.thumbDataUrl || uploadedAadhaarBack.dataUrl,
       aadhaarBackHash: uploadedAadhaarBack.hash,
+      paymentScreenshotDataUrl: uploadedPaymentScreenshot.dataUrl,
+      paymentScreenshotThumbDataUrl: uploadedPaymentScreenshot.thumbDataUrl || uploadedPaymentScreenshot.dataUrl,
+      paymentScreenshotHash: uploadedPaymentScreenshot.hash,
       playingRole,
       tshirtSize,
       battingStyle,
@@ -640,6 +665,7 @@ form.addEventListener('submit', async (e) => {
     uploadedPlayerPhotoRawFile = null;
     uploadedAadhaarFront = null;
     uploadedAadhaarBack = null;
+    uploadedPaymentScreenshot = null;
 
     await refreshPublicStats();
     openSuccessModal(record, savedRawPhotoFile);
@@ -666,6 +692,7 @@ function buildWhatsAppMessage(reg) {
     `Aadhaar: ${reg.aadhaarVerhoeffValid ? `${reg.aadhaarMasked} (Verhoeff Verified)` : reg.aadhaarMasked || 'Admin Entry'}`,
     `Playing Role: ${reg.playingRole} | Kit: ${reg.tshirtSize}`,
     `Batting/Bowling: ${reg.battingStyle} / ${reg.bowlingStyle}`,
+    `Payment (₹300): ${reg.paymentScreenshotDataUrl ? '✅ Screenshot Uploaded & Saved' : '❌ Not Uploaded'}`,
     `Registered At: ${formatDate(reg.createdAt)}`,
   ].join('\n');
 }
@@ -1274,6 +1301,7 @@ async function openPlayerDetailModal(regId) {
     { key: 'playerPhoto', label: 'Player Photo', src: reg.playerPhotoDataUrl || reg.playerPhotoThumbDataUrl },
     { key: 'aadhaarFront', label: 'Aadhaar Front', src: reg.aadhaarFrontDataUrl || reg.aadhaarFrontThumbDataUrl },
     { key: 'aadhaarBack', label: 'Aadhaar Back', src: reg.aadhaarBackDataUrl || reg.aadhaarBackThumbDataUrl },
+    { key: 'paymentScreenshot', label: '₹300 Payment Screenshot', src: reg.paymentScreenshotDataUrl || reg.paymentScreenshotThumbDataUrl },
   ];
 
   detailModalDocs.innerHTML = docs

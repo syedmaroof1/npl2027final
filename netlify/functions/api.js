@@ -151,6 +151,8 @@ function mapRow(row, full=false) {
     aadhaarFrontHash:row.aadhaar_front_hash||'',
     aadhaarBackThumbDataUrl:row.aadhaar_back_thumb_data_url||'',
     aadhaarBackHash:row.aadhaar_back_hash||'',
+    paymentScreenshotThumbDataUrl:row.payment_screenshot_thumb_data_url||'',
+    paymentScreenshotHash:row.payment_screenshot_hash||'',
     playingRole:row.playing_role, tshirtSize:row.tshirt_size,
     battingStyle:row.batting_style, bowlingStyle:row.bowling_style,
     whatsappContact:row.whatsapp_contact||WHATSAPP_DISPLAY,
@@ -162,6 +164,7 @@ function mapRow(row, full=false) {
     o.playerPhotoDataUrl = row.player_photo_data_url||'';
     o.aadhaarFrontDataUrl = row.aadhaar_front_data_url||'';
     o.aadhaarBackDataUrl = row.aadhaar_back_data_url||'';
+    o.paymentScreenshotDataUrl = row.payment_screenshot_data_url||'';
   }
   return o;
 }
@@ -182,6 +185,9 @@ function toDbRow(r) {
     aadhaar_back_data_url:r.aadhaarBackDataUrl||'',
     aadhaar_back_thumb_data_url:r.aadhaarBackThumbDataUrl||'',
     aadhaar_back_hash:r.aadhaarBackHash||'',
+    payment_screenshot_data_url:r.paymentScreenshotDataUrl||'',
+    payment_screenshot_thumb_data_url:r.paymentScreenshotThumbDataUrl||'',
+    payment_screenshot_hash:r.paymentScreenshotHash||'',
     playing_role:r.playingRole, tshirt_size:r.tshirtSize,
     batting_style:r.battingStyle||'Right-Hand',
     bowling_style:r.bowlingStyle||'Right-Arm Medium/Fast',
@@ -290,6 +296,9 @@ async function handleApi(event) {
       aadhaarBackDataUrl:body.aadhaarBackDataUrl,
       aadhaarBackThumbDataUrl:isValidImageDataUrl(body?.aadhaarBackThumbDataUrl)?body.aadhaarBackThumbDataUrl:body.aadhaarBackDataUrl,
       aadhaarBackHash,
+      paymentScreenshotDataUrl:isValidImageDataUrl(body?.paymentScreenshotDataUrl)?body.paymentScreenshotDataUrl:'',
+      paymentScreenshotThumbDataUrl:isValidImageDataUrl(body?.paymentScreenshotThumbDataUrl)?body.paymentScreenshotThumbDataUrl:(isValidImageDataUrl(body?.paymentScreenshotDataUrl)?body.paymentScreenshotDataUrl:''),
+      paymentScreenshotHash:cleanText(body?.paymentScreenshotHash,128),
       playingRole, tshirtSize, battingStyle, bowlingStyle,
       whatsappContact:WHATSAPP_DISPLAY, whatsappSent:false, whatsappSentAt:null,
       addedByAdmin:false, status:'Pending', createdAt:new Date().toISOString(),
